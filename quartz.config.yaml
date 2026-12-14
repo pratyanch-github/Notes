@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics: null
   locale: en-US
-  baseUrl: pratyanch-notes.netlify.app
+  baseUrl: qtznotes.netlify.app
   ignorePatterns:
     - private
     - templates
@@ -131,6 +131,8 @@ plugins:
       display: all
   - source: "@quartz-community/alias-redirects"
     enabled: true
+    options:
+      enableCaseRedirects: false
   - source: "@quartz-community/short-permalinks"
     enabled: true
     options:
