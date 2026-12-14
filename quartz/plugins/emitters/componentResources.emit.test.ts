@@ -140,7 +140,7 @@ describe("ComponentResources emitter", () => {
       assert.ok(written.includes(s), s)
     }
     const contents = scripts.map(read)
-    // component scripts, then the global ones: popover, prefetch (with its settings), router
+    // component scripts, then popover, prefetch settings, Studio, and finally the router
     assert.deepEqual(
       contents.map((c) =>
         c.includes("__widgetAfter")
@@ -151,11 +151,13 @@ describe("ComponentResources emitter", () => {
               ? "popover"
               : c.includes("__stub_prefetch")
                 ? "prefetch"
-                : c.includes("__stub_spa")
-                  ? "spa"
-                  : c,
+                : c.includes("__stub_studio")
+                  ? "studio"
+                  : c.includes("__stub_spa")
+                    ? "spa"
+                    : c,
       ),
-      ["widget", "other", "popover", "prefetch", "spa"],
+      ["widget", "other", "popover", "prefetch", "studio", "spa"],
     )
     assert.match(
       contents[3],
@@ -269,6 +271,7 @@ describe("ComponentResources emitter", () => {
       "__otherAfter",
       "__stub_popover",
       "__stub_prefetch",
+      "__stub_studio",
       "__stub_spa",
     ].map((marker) => postscript.indexOf(marker))
     assert.ok(order.every((at) => at >= 0))
@@ -285,7 +288,7 @@ describe("ComponentResources emitter", () => {
     const postscript = read(ctx.hashedResourceNames!["postscript.js"])
     const AsyncFunction = (async () => {}).constructor as new (code: string) => unknown
     assert.doesNotThrow(() => new AsyncFunction(postscript), postscript)
-    assert.equal(importedScripts(postscript).length, 5)
+    assert.equal(importedScripts(postscript).length, 6)
   })
 
   test("without component CSS no component stylesheet is emitted", async () => {
@@ -438,8 +441,8 @@ describe("analytics scripts", () => {
     )
   })
 
-  test("no analytics, no analytics script", async () => {
+  test("no analytics, only the Studio script loads", async () => {
     const { ours } = await loadedScripts({})
-    assert.deepEqual(ours, [])
+    assert.deepEqual(ours, ["window.__stub_studio = 1"])
   })
 })

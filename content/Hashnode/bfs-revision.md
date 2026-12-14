@@ -97,7 +97,7 @@ while (!q.empty()) {
 
 Visualization :
 
-```Mermaid
+```mermaid
 graph LR
     A --- B
     A --- C
