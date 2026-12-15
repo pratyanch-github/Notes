@@ -1,4 +1,9 @@
-# DP Part 5: State Machine + Bitmask + Tree DP (+ Digit DP intro)
+---
+title: 'DP Part 5: State Machine + Bitmask + Tree DP (+ Digit DP Intro)'
+date: '2026-12-16T00:25:52.055+05:30'
+slug: dp-part-5-state-machine-bitmask-tree-dp-digit-dp-intro
+---
+# DP Part 5: State Machine + Bitmask + Tree DP (+ Digit DP Intro)
 
 # Kab lagana hai? (3 guiding questions)
 
